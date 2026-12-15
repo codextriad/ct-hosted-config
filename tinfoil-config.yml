@@ -1,0 +1,24 @@
+# tinfoil-config.yml — TEMPLATE (staged 2026-12-15, digest UNFILLED — do not push)
+# Tinfoil measures this file at each release tag -> Sigstore transparency log.
+# Shapes (2-32 vCPU, 8-512 GB) are measured into the release; GPUs = monthly commitment (excluded from the spike).
+# Egress is BLOCKED by default; named networks with explicit allowlists only.
+name: ct-hosted-runtime
+image: "FILL__ghcr.io/OWNER/IMAGE@sha256:DIGEST"
+resources:
+  cpus: 2        # Gate-1 price shape: 2 vCPU / 8 GB 24/7 ~= $146/mo compute-class (public rates, 12-15)
+  memory: 8192   # MB
+env:
+  # KMS/keyserver-released at boot via private-secrets (beta) — NEVER plaintext here.
+  # The keyserver-url is measured into the release; Tinfoil cannot redirect a running instance.
+  keyserver_url: "FILL__https://keyserver.CT-DOMAIN"
+networks:
+  - name: egress-attested
+    allowlist:
+      # explicit allowlist only; exact upstream hosts the stack needs (pap upstream, B2 endpoint)
+      - "FILL__attested-inference-host"
+      - "FILL__s3.us-east-005.backblazeb2.com"
+storage:
+  volumes:
+    - name: ct-state
+      # encrypted persistent volume (beta): key held by us, keyserver-released at boot
+      size_gb: 32
