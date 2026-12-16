@@ -33,7 +33,7 @@ client-held exit kits. This container is the second-source hosted runtime candid
 (primary = Phala dstack). Status and verdicts: see the CT project wiki.
 
 ---
-*tinfoil-config.yml TEMPLATE staged 2026-12-15; image digest fills after the pilot
-Hermes image builds (P-steps in the CT build book). Do not push until the digest is
-pinned and the config reviewed — a pushed config with a placeholder digest is a false
-release artifact.*
+*Status 2026-12-15: the template is committed with the image digest UNFILLED
+(`FILL__…` placeholders) and NO release tags exist — Tinfoil measures at tags, so no
+false measurement is possible. The digest pins after the pilot Hermes image builds
+(P-steps in the CT build book); only then does v1.0.0 get tagged and measured.*
